@@ -1,0 +1,117 @@
+<!-- 2572029 - Angela Cindy -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StickyNotes - 2572029</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { background-color: #f8f9fa; font-family: Arial, sans-serif; }
+        h2 { text-align: center; padding: 24px 0 16px; }
+        #form-container {
+        width: 420px; margin: 0 auto 32px auto;
+        padding: 20px; border: 1px solid #ccc; background-color: #fff;
+        }
+        #form-container textarea {
+        width: 100%; height: 80px; padding: 8px; resize: vertical;
+        border: 1px solid #ccc; font-family: Arial, sans-serif;
+        font-size: 14px; margin-bottom: 10px;
+        }
+        #form-container select {
+        width: 100%; padding: 6px 8px; border: 1px solid #ccc;
+        font-size: 14px; margin-bottom: 10px;
+        }
+        #btn-tambah {
+        width: 100%; padding: 10px; background-color: green;
+        color: white; border: none; font-size: 14px; cursor: pointer;
+        }
+        #btn-tambah:hover { background-color: #005700; }
+        #board {
+        display: grid; grid-template-columns: repeat(4, 1fr);
+        gap: 20px; padding: 0 20px 40px 20px;
+        max-width: 1200px; margin: 0 auto;
+        }
+        .kartu-catatan {
+        padding: 15px; border: 1px solid transparent;
+        display: flex; flex-direction: column; min-height: 120px;
+        }
+        .teks-catatan {
+        flex: 1; font-size: 14px; word-break: break-word; margin-bottom: 12px;
+        }
+        .aksi-catatan { display: flex; gap: 8px; }
+        .btn-penting {
+        background-color: blue; color: white; border: none;
+        padding: 5px 8px; font-size: 12px; cursor: pointer; flex: 1;
+        }
+        .btn-hapus {
+        background-color: red; color: white; border: none;
+        padding: 5px 8px; font-size: 12px; cursor: pointer; flex: 1;
+        }
+    </style>
+    </head>
+    <body>
+
+    <h2>Papan Catatan - 2572029</h2>
+
+    <div id="form-container">
+        <textarea id="input-catatan" placeholder="Tulis catatan di sini..."></textarea>
+        <select id="pilih-warna">
+        <option value="#fff3cd">Kuning</option>
+        <option value="#cce5ff">Biru</option>
+        <option value="#d4edda">Hijau</option>
+        <option value="#f8d7da">Pink</option>
+        </select>
+        <button id="btn-tambah">Tambah Catatan</button>
+    </div>
+
+    <div id="board"></div>
+
+    <script>
+        $(document).ready(function () {
+
+        $('#btn-tambah').click(function () {
+            var teks = $('#input-catatan').val();
+            var warna = $('#pilih-warna').val();
+
+            if (teks.trim() === '') {
+            alert('Catatan tidak boleh kosong!');
+            return;
+            }
+
+            var kartu = $('<div class="kartu-catatan"></div>');
+            var teksDiv = $('<div class="teks-catatan"></div>').text(teks);
+            var aksiDiv = $('<div class="aksi-catatan"></div>');
+            var btnPenting = $('<button class="btn-penting">Tandai Penting</button>');
+            var btnHapus = $('<button class="btn-hapus">Hapus</button>');
+
+            aksiDiv.append(btnPenting).append(btnHapus);
+            kartu.append(teksDiv).append(aksiDiv);
+            kartu.css('background-color', warna);
+            kartu.data('isImportant', false);
+
+            $('#board').append(kartu);
+            $('#input-catatan').val('');
+        });
+
+        $('#board').on('click', '.btn-penting', function () {
+            var kartu = $(this).closest('.kartu-catatan');
+            var isImportant = kartu.data('isImportant');
+            if (isImportant === false) {
+            kartu.css('border', '3px solid red');
+            kartu.data('isImportant', true);
+            } else {
+            kartu.css('border', '1px solid transparent');
+            kartu.data('isImportant', false);
+            }
+        });
+
+        $('#board').on('click', '.btn-hapus', function () {
+            $(this).closest('.kartu-catatan').remove();
+        });
+
+        });
+    </script>
+</body>
+</html>
